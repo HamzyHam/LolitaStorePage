@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us · Rebellious Lamb</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Garamond', 'Times New Roman', serif;
+    }
+
+    body {
+      background: #fef7f2;
+      background-image: linear-gradient(145deg, #fff5ec 0%, #fce9de 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #3e2c23;
+    }
+
+    .page-wrapper {
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.8rem 2rem 0.2rem;
+      border-left: 2px dashed #d9b8a4;
+      border-right: 2px dashed #d9b8a4;
+      background: rgba(255, 250, 240, 0.4);
+      box-shadow: 0 0 30px rgba(180, 130, 110, 0.08);
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 3px double #cfa392;
+      padding-bottom: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 400;
+      letter-spacing: 8px;
+      word-spacing: 12px;
+      text-transform: uppercase;
+      color: #6e4a3a;
+      text-shadow: 3px 3px 0 #f0d5c8;
+      font-family: 'Times New Roman', serif;
+    }
+
+    .subhead {
+      font-style: italic;
+      color: #906b58;
+      margin-top: -5px;
+      font-size: 1.1rem;
+      word-spacing: 6px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin: 1.8rem 0 0.8rem;
+      flex-wrap: wrap;
+      border-top: 1px solid #eaccbf;
+      padding-top: 1.5rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #5e3f31;
+      padding: 0.4rem 1.2rem;
+      cursor: pointer;
+      border-radius: 40px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: all 0.25s ease;
+      border: 1px solid transparent;
+      font-family: 'Garamond', serif;
+    }
+
+    .nav-btn:hover {
+      background: #fbeee6;
+      border: 1px solid #dbb7a4;
+      box-shadow: 0 4px 8px rgba(150, 100, 80, 0.1);
+      color: #3a251c;
+    }
+
+    .nav-btn.active {
+      background: #eed6cb;
+      border: 1px solid #c49a86;
+      color: #2d1c14;
+      font-weight: 600;
+    }
+
+    main {
+      min-height: 460px;
+      padding: 0.5rem 0.2rem;
+    }
+
+    footer {
+      margin-top: 3.2rem;
+      padding: 1.8rem 0.5rem 2rem;
+      border-top: 3px double #dbb7a4;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .contact, .faq {
+      flex: 1 1 260px;
+    }
+
+    .contact h3, .faq h3 {
+      font-size: 1.5rem;
+      font-weight: 300;
+      border-left: 6px solid #c6a28b;
+      padding-left: 1rem;
+      margin-bottom: 1rem;
+      color: #4c3527;
+    }
+
+    .contact p {
+      margin: 0.3rem 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .faq-item {
+      margin-bottom: 0.8rem;
+    }
+
+    .faq-question {
+      font-weight: 700;
+      color: #5d3e2f;
+      margin-bottom: 2px;
+    }
+
+    .faq-answer {
+      color: #5e463a;
+      font-size: 0.95rem;
+    }
+
+    .decor {
+      font-size: 1.2rem;
+      margin-right: 6px;
+    }
+
+    footer a {
+      color: #5e3e31;
+      text-decoration: underline wavy #d9b8a4;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <header>
+    <h1>Rebellious Lamb</h1>
+    <div class="subhead">~ Lolita for All ~</div>
+    <nav>
+      <a href="index.html" class="nav-btn">Home</a>
+      <a href="collections.html" class="nav-btn">Collection</a>
+      <a href="about.html" class="nav-btn active">About Us</a>
+      <a href="favorites.html" class="nav-btn">❤️ Favorites (<span id="favoritesCount">0</span>)</a>
+      <a href="cart.html" class="nav-btn">🛒 Cart (<span id="cartCount">0</span>)</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about-section">
+      <div style="max-width:800px; margin:0 auto; background:#fffaf3; padding:2rem 2.5rem; border-radius: 60px 16px 60px 16px; border:1px solid #e4c8b8;">
+        <h2 style="font-size:2.5rem; font-weight:300; margin-bottom:1.2rem;">About Rebellious Lamb</h2>
+		<p>📍 We're a small indie Lolita clothing brand from St. Petersburg, founded by two people. Everything you see is designed, painted, and sewn in-house, using our own patterns and techniques, using our own hands!</p>
+		<p>We also occasionally list items in stock, mostly accessories made in our free time – you can buy them right away by contacting us.</p>
+		<p>Due to the cost of materials (which is steadily increasing, so please excuse me) and the labor we put into sewing, our prices are what they are!</p>
+		<p>But we try to be accommodating in this regard – we understand the current circumstances of those buying Lolita clothing. 🙏Therefore, we split the entire payment into three parts to make it easier to pay!</p>
+		<p>🌿 Our atelier uses organic cotton, vintage laces, and dreams.</p>
+		<p style="font-style:italic;">"Every day deserves a little bit of lace."</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contact">
+      <h3>Contact</h3>
+      <p><span class="decor">📍</span> 14 Rose Lane, Laceborough</p>
+      <p><span class="decor">📞</span> +1 (800) 555-RUFFLE</p>
+      <p><span class="decor">✉️</span> bonjour@rebelamb.com</p>
+      <p><span class="decor"><a href="https://t.me/rebelliouslamb_brand" style="text-decoration: none;">✉️ tg: @rebelliouslamb_brand</a></span></p>
+      <p><span class="decor">🕊️</span> Mon–Sat · 10am–6pm (tea time included)</p>
+    </div>
+    <div class="faq">
+      <h3>Frequently Asked</h3>
+      <div class="faq-item">
+        <div class="faq-question">🧵 What sizes do you offer?</div>
+        <div class="faq-answer">Custom sizing XS–3XL, fully shirred & adjustable.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">📦 When the item will be ready?</div>
+        <div class="faq-answer">It takes about 1-2 month to sew and ship the item.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">🎀 Can I request custom colors?</div>
+        <div class="faq-answer">Of course — write us for a bespoke consultation.</div>
+      </div>
+    </div>
+    <div style="width:100%; text-align:center; margin-top:0.8rem; opacity:0.7; font-size:0.9rem;">
+      🌹 educational version, not a real website · © Rebellious Lamb
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // ---------- UPDATE NAV COUNTS ----------
+    function updateNavCounts() {
+      var cart = JSON.parse(sessionStorage.getItem('lolitaCart') || '[]');
+      var favorites = JSON.parse(localStorage.getItem('lolitaFavorites') || '[]');
+
+      var cartCountSpan = document.getElementById('cartCount');
+      var favoritesCountSpan = document.getElementById('favoritesCount');
+
+      if (cartCountSpan) cartCountSpan.textContent = cart.length;
+      if (favoritesCountSpan) favoritesCountSpan.textContent = favorites.length;
+    }
+
+    // ---------- INITIALIZE ----------
+    updateNavCounts();
+
+  })();
+</script>
+</body>
+</html>
