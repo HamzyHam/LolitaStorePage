@@ -4,97 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Favorites · Rebellious Lamb</title>
+  <link rel="stylesheet" href="style.css">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', 'Garamond', 'Times New Roman', serif;
-    }
-
-    body {
-      background: #fef7f2;
-      background-image: linear-gradient(145deg, #fff5ec 0%, #fce9de 100%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      color: #3e2c23;
-    }
-
-    .page-wrapper {
-      max-width: 1300px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.8rem 2rem 0.2rem;
-      border-left: 2px dashed #d9b8a4;
-      border-right: 2px dashed #d9b8a4;
-      background: rgba(255, 250, 240, 0.4);
-      box-shadow: 0 0 30px rgba(180, 130, 110, 0.08);
-    }
-
-    header {
-      text-align: center;
-      border-bottom: 3px double #cfa392;
-      padding-bottom: 1.2rem;
-      margin-bottom: 2rem;
-    }
-
-    h1 {
-      font-size: 3.2rem;
-      font-weight: 400;
-      letter-spacing: 8px;
-      text-transform: uppercase;
-      color: #6e4a3a;
-      text-shadow: 3px 3px 0 #f0d5c8;
-      font-family: 'Times New Roman', serif;
-    }
-
-    .subhead {
-      font-style: italic;
-      color: #906b58;
-      margin-top: -5px;
-      font-size: 1.1rem;
-    }
-
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      margin: 1.8rem 0 0.8rem;
-      flex-wrap: wrap;
-      border-top: 1px solid #eaccbf;
-      padding-top: 1.5rem;
-    }
-
-    .nav-btn {
-      background: transparent;
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: #5e3f31;
-      padding: 0.4rem 1.2rem;
-      cursor: pointer;
-      border-radius: 40px;
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      transition: all 0.25s ease;
-      border: 1px solid transparent;
-      font-family: 'Garamond', serif;
-    }
-
-    .nav-btn:hover {
-      background: #fbeee6;
-      border-color: #dbb7a4;
-      color: #3a251c;
-    }
-
-    .nav-btn.active {
-      background: #eed6cb;
-      border-color: #c49a86;
-      color: #2d1c14;
-      font-weight: 600;
-    }
+    .hidden { display: none !important; }
 
     .favorites-container {
       background: #fffaf3;
@@ -104,7 +16,6 @@
       margin: 2rem 0;
     }
 
-    /* Same grid as collection page */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -112,7 +23,6 @@
       margin: 2rem 0 1.5rem;
     }
 
-    /* Same card style as collection page */
     .product-card {
       background: #fffaf4;
       border-radius: 28px 8px 28px 8px;
@@ -155,42 +65,181 @@
       flex-wrap: wrap;
     }
 
-    .cart-btn-small {
+    .cart-btn, .cart-btn-small {
       background: #6e4a3a;
       color: white;
       border: none;
-      padding: 0.4rem 1rem;
-      border-radius: 20px;
+      border-radius: 25px;
       cursor: pointer;
-      font-size: 0.85rem;
-      transition: 0.2s;
       font-family: 'Garamond', serif;
+      transition: all 0.2s;
     }
 
-    .cart-btn-small:hover {
+    .cart-btn { padding: 0.6rem 1.5rem; font-size: 0.95rem; }
+    .cart-btn-small { padding: 0.4rem 1rem; font-size: 0.85rem; }
+
+    .cart-btn:hover, .cart-btn-small:hover {
       background: #8b5e4b;
+      transform: translateY(-2px);
     }
 
-    .fav-btn-small {
-      background: transparent;
-      border: 1px solid #c49a86;
+    .fav-btn, .fav-btn-small {
+      background: white;
       color: #c49a86;
-      padding: 0.4rem 1rem;
-      border-radius: 20px;
+      border: 2px solid #c49a86;
+      border-radius: 25px;
       cursor: pointer;
-      font-size: 0.85rem;
-      transition: 0.2s;
       font-family: 'Garamond', serif;
+      transition: all 0.2s;
     }
 
-    .fav-btn-small:hover {
+    .fav-btn { padding: 0.6rem 1.5rem; font-size: 0.95rem; }
+    .fav-btn-small { padding: 0.4rem 1rem; font-size: 0.85rem; border-width: 1px; }
+
+    .fav-btn:hover, .fav-btn-small:hover {
       background: #fff5f0;
+      border-color: #8b5e4b;
+      color: #8b5e4b;
     }
 
-    .fav-btn-small.favorited {
+    .fav-btn.favorited, .fav-btn-small.favorited {
       background: #ffd4d4;
       border-color: #d47373;
       color: #d47373;
+    }
+
+    .material-info {
+      background: #f5e6dd;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      margin: 1rem 0;
+      font-style: italic;
+    }
+
+    .item-detail-page {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fffaf3;
+      padding: 2rem;
+      border-radius: 30px;
+      border: 1px solid #e4c8b8;
+    }
+
+    .back-btn {
+      background: #dbb7a4;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+      font-family: 'Garamond', serif;
+    }
+
+    .back-btn:hover { background: #c49a86; }
+
+    .gallery-container {
+      position: relative;
+      text-align: center;
+      margin: 1rem auto;
+      max-width: 500px;
+    }
+
+    .gallery-main-wrapper {
+      width: 100%;
+      border-radius: 20px;
+      border: 2px solid #edd7cc;
+      background: #fdf6f0;
+    }
+
+    .gallery-main {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 18px;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(110, 74, 58, 0.7);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: background 0.2s;
+    }
+
+    .gallery-nav:hover { background: rgba(110, 74, 58, 0.9); }
+    .gallery-prev { left: 10px; }
+    .gallery-next { right: 10px; }
+
+    .gallery-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .gallery-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #dbb7a4;
+      border: none;
+      cursor: pointer;
+    }
+
+    .gallery-dot.active {
+      background: #6e4a3a;
+      transform: scale(1.3);
+    }
+
+    .gallery-thumbnails {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .gallery-thumb {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .gallery-thumb:hover { border-color: #c49a86; transform: scale(1.1); }
+    .gallery-thumb.active { border-color: #6e4a3a; }
+
+    .notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #6e4a3a;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      z-index: 2000;
+      animation: fadeInOut 2s ease;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(20px); }
+      20% { opacity: 1; transform: translateY(0); }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-20px); }
     }
 
     .empty-favorites {
@@ -218,81 +267,7 @@
       transition: all 0.2s;
     }
 
-    .clear-all-btn:hover {
-      background: #f5e0d5;
-    }
-
-    .notification {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #6e4a3a;
-      color: white;
-      padding: 1rem 1.5rem;
-      border-radius: 10px;
-      z-index: 2000;
-      animation: fadeInOut 2s ease;
-    }
-
-    @keyframes fadeInOut {
-      0% { opacity: 0; transform: translateY(20px); }
-      20% { opacity: 1; transform: translateY(0); }
-      80% { opacity: 1; }
-      100% { opacity: 0; transform: translateY(-20px); }
-    }
-
-    footer {
-      margin-top: 3.2rem;
-      padding: 1.8rem 0.5rem 2rem;
-      border-top: 3px double #dbb7a4;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 2rem;
-    }
-
-    .contact, .faq {
-      flex: 1 1 260px;
-    }
-
-    .contact h3, .faq h3 {
-      font-size: 1.5rem;
-      font-weight: 300;
-      border-left: 6px solid #c6a28b;
-      padding-left: 1rem;
-      margin-bottom: 1rem;
-      color: #4c3527;
-    }
-
-    .contact p {
-      margin: 0.3rem 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .faq-item {
-      margin-bottom: 0.8rem;
-    }
-
-    .faq-question {
-      font-weight: 700;
-      color: #5d3e2f;
-    }
-
-    .faq-answer {
-      color: #5e463a;
-      font-size: 0.95rem;
-    }
-
-    .decor {
-      font-size: 1.2rem;
-    }
-
-    footer a {
-      color: #5e3e31;
-      text-decoration: underline wavy #d9b8a4;
-    }
+    .clear-all-btn:hover { background: #f5e0d5; }
   </style>
 </head>
 <body>
@@ -310,20 +285,26 @@
   </header>
 
   <main>
-    <div class="favorites-container">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h2>Your Favorite Items</h2>
-        <button class="clear-all-btn" onclick="clearAllFavorites()">Clear All</button>
-      </div>
-      
-      <div class="product-grid" id="favoritesGrid">
-        <div class="empty-favorites">
-          <span>💝</span>
-          No favorites yet<br>
-          <a href="collections.html" style="color: #6e4a3a; font-size: 1rem;">Browse collection →</a>
+    <section id="favorites-section">
+      <div class="favorites-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h2>Your Favorite Items</h2>
+          <button class="clear-all-btn" onclick="clearAllFavorites()">Clear All</button>
+        </div>
+        
+        <div class="product-grid" id="favoritesGrid">
+          <div class="empty-favorites">
+            <span>💝</span>
+            No favorites yet<br>
+            <a href="collections.html" style="color: #6e4a3a; font-size: 1rem;">Browse collection →</a>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <section id="item-detail-template" class="hidden">
+      <div class="item-detail-page" id="itemDetailContent"></div>
+    </section>
   </main>
 
   <footer>
@@ -338,76 +319,46 @@
     <div class="faq">
       <h3>Frequently Asked</h3>
       <div class="faq-item"><div class="faq-question">🧵 What sizes do you offer?</div><div class="faq-answer">Custom sizing XS–3XL, fully shirred & adjustable.</div></div>
-      <div class="faq-question">📦 When the item will be ready?</div><div class="faq-answer">It takes about 1-2 month to sew and ship the item.</div>
+      <div class="faq-item"><div class="faq-question">📦 When the item will be ready?</div><div class="faq-answer">It takes about 1-2 month to sew and ship the item.</div></div>
       <div class="faq-item"><div class="faq-question">🎀 Can I request custom colors?</div><div class="faq-answer">Of course — write us for a bespoke consultation.</div></div>
     </div>
-    <div style="width:100%; text-align:center; margin-top:0.8rem; opacity:0.7; font-size:0.9rem;">🌹 educational version, not a real website · © Rebellious Lambs</div>
+    <div style="width:100%; text-align:center; margin-top:0.8rem; opacity:0.7; font-size:0.9rem;">🌹 educational version, not a real website · © Rebellious Lamb</div>
   </footer>
 </div>
 
+<script src="products.js"></script>
 <script>
 (function() {
   "use strict";
 
-  var productData = {
-    'Bats in the Belfry JSK': { emoji: '🦇', price: 250, image: 'BatsInTheBelfryJSK1.jpg', desc: 'Cotton lace, detachable bows and straps' },
-    'Bats in the Belfry Skirt': { emoji: '🦇', price: 132, image: 'BatsintheBelfrySkirt.jpg', desc: 'High waist, pintucks & ribbon' },
-    'Dessert Cats JSK': { emoji: '🍰', price: 280, image: 'DessertcatsJSK1.jpg', desc: 'Sweet pastel colorway' },
-    'Dessert Cats OP': { emoji: '👗', price: 320, image: 'DessertcatsOP.jpg', desc: 'One-piece dress, classic silhouette' },
-    'Dessert Cats Skirt': { emoji: '💃', price: 175, image: 'DessertcatsSkirt1.jpg', desc: 'High-waisted skirt, dessert print' },
-    'Dessert Cats Bonnet': { emoji: '👒', price: 65, image: 'DessertcatsBonnet1.jpg', desc: 'Victorian-style bonnet' },
-    'Dessert Cats Cat Hat': { emoji: '🐱', price: 40, image: 'DessertcatsCatHat1.jpg', desc: 'Cat-eared hat, 100% Cotton' },
-    'Dessert Cats Ribbon Head Piece': { emoji: '🎀', price: 30, image: 'DessertcatsRibbonHeadPiece1.jpg', desc: 'Ribbon headpiece' },
-    'Madame Agneaus cirque Skirt': { emoji: '🎪', price: 132, image: 'MadameAgneauscirqueSkirt1.jpg', desc: 'Adjustable straps, pearl buttons' }
-  };
+  var favoritesSection = document.getElementById('favorites-section');
+  var itemTemplate = document.getElementById('item-detail-template');
 
-  function updateNavCounts() {
-    var cart = JSON.parse(sessionStorage.getItem('lolitaCart') || '[]');
-    var favorites = JSON.parse(localStorage.getItem('lolitaFavorites') || '[]');
-    var cc = document.getElementById('cartCount');
-    var fc = document.getElementById('favoritesCount');
-    if (cc) cc.textContent = cart.length;
-    if (fc) fc.textContent = favorites.length;
+  function showFavoritesListing() {
+    if (itemTemplate) itemTemplate.classList.add('hidden');
+    if (favoritesSection) favoritesSection.classList.remove('hidden');
+    loadFavorites();
   }
+  window.showFavoritesListing = showFavoritesListing;
 
-  function loadFavorites() {
-    var grid = document.getElementById('favoritesGrid');
-    var favorites = JSON.parse(localStorage.getItem('lolitaFavorites') || '[]');
-
-    if (favorites.length === 0) {
-      grid.innerHTML = '<div class="empty-favorites"><span>💝</span>No favorites yet<br><a href="collections.html" style="color:#6e4a3a;font-size:1rem;">Browse collection →</a></div>';
-      updateNavCounts();
-      return;
-    }
-
-    grid.innerHTML = favorites.map(function(item) {
-      var data = productData[item];
-      var emoji = data ? data.emoji : '💖';
-      var price = data ? data.price : 0;
-      var desc = data ? data.desc : '';
-      var image = data ? data.image : null;
-      var esc = item.replace(/'/g, "\\'");
-
-      var imageHtml;
-      if (image) {
-        imageHtml = '<div><img src="' + image + '" style="width:90%" alt="' + item + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';this.nextElementSibling.style.fontSize=\'3rem\';">' +
-                    '<span style="display:none;">' + emoji + '</span></div>';
-      } else {
-        imageHtml = '<div style="font-size:3.8rem;">' + emoji + '</div>';
+  function showItemPage(itemId) {
+    if (favoritesSection) favoritesSection.classList.add('hidden');
+    if (itemTemplate) itemTemplate.classList.remove('hidden');
+    generateItemDetail(itemId, 'showFavoritesListing', 'Back to Favorites');
+    setTimeout(function() {
+      var detailFavBtn = document.querySelector('#itemDetailContent .fav-btn');
+      if (detailFavBtn) {
+        var p = productData[itemId];
+        if (p) {
+          detailFavBtn.className = 'fav-btn favorited';
+          detailFavBtn.innerHTML = '💔 Remove from Favorites';
+          detailFavBtn.onclick = function() {
+            removeFavorite(p.name);
+            showFavoritesListing();
+          };
+        }
       }
-
-      return '<div class="product-card">' +
-        imageHtml +
-        '<div class="product-title">' + item + '</div>' +
-        '<div class="product-desc">' + desc + '</div>' +
-        '<div class="price">$' + price + '</div>' +
-        '<div class="action-buttons">' +
-        '<button class="cart-btn-small" onclick="addToCart(\'' + esc + '\',' + price + ')">🛒 Cart</button>' +
-        '<button class="fav-btn-small favorited" onclick="removeFavorite(\'' + esc + '\')">💔 Remove</button>' +
-        '</div></div>';
-    }).join('');
-
-    updateNavCounts();
+    }, 50);
   }
 
   window.removeFavorite = function(productName) {
@@ -426,19 +377,54 @@
     }
   };
 
-  window.addToCart = function(name, price) {
-    var n = document.createElement('div'); n.className = 'notification';
-    n.textContent = '🛒 ' + name + ' added to cart! ($' + price + ')';
-    document.body.appendChild(n); setTimeout(function() { n.remove(); }, 2000);
-    var cart = JSON.parse(sessionStorage.getItem('lolitaCart') || '[]');
-    cart.push({ name: name, price: price, time: new Date().toISOString() });
-    sessionStorage.setItem('lolitaCart', JSON.stringify(cart));
-    updateNavCounts();
-  };
+  function loadFavorites() {
+    var grid = document.getElementById('favoritesGrid');
+    var favorites = JSON.parse(localStorage.getItem('lolitaFavorites') || '[]');
 
-  function showNotification(msg) {
-    var n = document.createElement('div'); n.className = 'notification'; n.textContent = msg;
-    document.body.appendChild(n); setTimeout(function() { n.remove(); }, 2000);
+    if (favorites.length === 0) {
+      grid.innerHTML = '<div class="empty-favorites"><span>💝</span>No favorites yet<br><a href="collections.html" style="color:#6e4a3a;font-size:1rem;">Browse collection →</a></div>';
+      updateNavCounts();
+      return;
+    }
+
+    grid.innerHTML = favorites.map(function(itemName) {
+      var itemId = nameToId[itemName];
+      var p = itemId ? productData[itemId] : null;
+      var image = p ? p.images[0] : null;
+      var desc = p ? p.desc : '';
+      var price = p ? p.price : 0;
+      var esc = itemName.replace(/'/g, "\\'");
+
+      var imageHtml;
+      if (image) {
+        imageHtml = '<div><img src="images/' + image + '" style="width:90%" alt="' + itemName + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';this.nextElementSibling.style.fontSize=\'3rem\';">' +
+                    '<span style="display:none;">💖</span></div>';
+      } else {
+        imageHtml = '<div style="font-size:3.8rem;">💖</div>';
+      }
+
+      return '<div class="product-card">' +
+        (itemId ? '<button class="item-btn" data-item="' + itemId + '" style="width:100%;padding:0;background:none;border:none;cursor:pointer;">' : '<div>') +
+        imageHtml +
+        '<div class="product-title">' + itemName + '</div>' +
+        '<div class="product-desc">' + desc + '</div>' +
+        '<div class="price">$' + price + '</div>' +
+        (itemId ? '</button>' : '</div>') +
+        '<div class="action-buttons">' +
+        '<button class="cart-btn-small" onclick="event.stopPropagation();addToCart(\'' + esc + '\',' + price + ')">🛒 Cart</button>' +
+        '<button class="fav-btn-small favorited" onclick="event.stopPropagation();removeFavorite(\'' + esc + '\')">💔 Remove</button>' +
+        '</div></div>';
+    }).join('');
+
+    document.querySelectorAll('#favoritesGrid .item-btn').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var itemId = btn.getAttribute('data-item');
+        if (itemId) showItemPage(itemId);
+      });
+    });
+
+    updateNavCounts();
   }
 
   loadFavorites();

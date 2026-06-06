@@ -4,101 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cart · Rebellious Lamb</title>
+  <link rel="stylesheet" href="style.css">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', 'Garamond', 'Times New Roman', serif;
-    }
-
-    body {
-      background: #fef7f2;
-      background-image: linear-gradient(145deg, #fff5ec 0%, #fce9de 100%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      color: #3e2c23;
-    }
-
-    .page-wrapper {
-      max-width: 1300px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.8rem 2rem 0.2rem;
-      border-left: 2px dashed #d9b8a4;
-      border-right: 2px dashed #d9b8a4;
-      background: rgba(255, 250, 240, 0.4);
-      box-shadow: 0 0 30px rgba(180, 130, 110, 0.08);
-    }
-
-    header {
-      text-align: center;
-      border-bottom: 3px double #cfa392;
-      padding-bottom: 1.2rem;
-      margin-bottom: 2rem;
-    }
-
-    h1 {
-      font-size: 3.2rem;
-      font-weight: 400;
-      letter-spacing: 8px;
-      word-spacing: 12px;
-      text-transform: uppercase;
-      color: #6e4a3a;
-      text-shadow: 3px 3px 0 #f0d5c8;
-      font-family: 'Times New Roman', serif;
-    }
-
-    .subhead {
-      font-style: italic;
-      color: #906b58;
-      margin-top: -5px;
-      font-size: 1.1rem;
-      word-spacing: 6px;
-    }
-
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 2.5rem;
-      margin: 1.8rem 0 0.8rem;
-      flex-wrap: wrap;
-      border-top: 1px solid #eaccbf;
-      padding-top: 1.5rem;
-    }
-
-    .nav-btn {
-      background: transparent;
-      font-size: 1.2rem;
-      font-weight: 500;
-      color: #5e3f31;
-      padding: 0.4rem 1.2rem;
-      cursor: pointer;
-      border-radius: 40px;
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      transition: all 0.25s ease;
-      border: 1px solid transparent;
-      font-family: 'Garamond', serif;
-    }
-
-    .nav-btn:hover {
-      background: #fbeee6;
-      border: 1px solid #dbb7a4;
-      box-shadow: 0 4px 8px rgba(150, 100, 80, 0.1);
-      color: #3a251c;
-    }
-
-    .nav-btn.active {
-      background: #eed6cb;
-      border: 1px solid #c49a86;
-      color: #2d1c14;
-      font-weight: 600;
-    }
-
     .cart-container {
       background: #fffaf3;
       border-radius: 30px;
@@ -246,61 +153,6 @@
       80% { opacity: 1; }
       100% { opacity: 0; transform: translateY(-20px); }
     }
-
-    footer {
-      margin-top: 3.2rem;
-      padding: 1.8rem 0.5rem 2rem;
-      border-top: 3px double #dbb7a4;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 2rem;
-    }
-
-    .contact, .faq {
-      flex: 1 1 260px;
-    }
-
-    .contact h3, .faq h3 {
-      font-size: 1.5rem;
-      font-weight: 300;
-      border-left: 6px solid #c6a28b;
-      padding-left: 1rem;
-      margin-bottom: 1rem;
-      color: #4c3527;
-    }
-
-    .contact p {
-      margin: 0.3rem 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .faq-item {
-      margin-bottom: 0.8rem;
-    }
-
-    .faq-question {
-      font-weight: 700;
-      color: #5d3e2f;
-      margin-bottom: 2px;
-    }
-
-    .faq-answer {
-      color: #5e463a;
-      font-size: 0.95rem;
-    }
-
-    .decor {
-      font-size: 1.2rem;
-      margin-right: 6px;
-    }
-
-    footer a {
-      color: #5e3e31;
-      text-decoration: underline wavy #d9b8a4;
-    }
   </style>
 </head>
 <body>
@@ -369,101 +221,76 @@
   </footer>
 </div>
 
+<script src="products.js"></script>
 <script>
-  (function() {
-    "use strict";
+(function() {
+  "use strict";
 
-    // ---------- UPDATE NAV COUNTS ----------
-    function updateNavCounts() {
-      var cart = JSON.parse(sessionStorage.getItem('lolitaCart') || '[]');
-      var favorites = JSON.parse(localStorage.getItem('lolitaFavorites') || '[]');
+  function loadCart() {
+    var cartItems = document.getElementById('cartItems');
+    var cartSummary = document.getElementById('cartSummary');
+    var cart = JSON.parse(sessionStorage.getItem('lolitaCart') || '[]');
 
-      var cartCountSpan = document.getElementById('cartCount');
-      var favoritesCountSpan = document.getElementById('favoritesCount');
-
-      if (cartCountSpan) cartCountSpan.textContent = cart.length;
-      if (favoritesCountSpan) favoritesCountSpan.textContent = favorites.length;
-    }
-
-    // ---------- LOAD CART ----------
-    function loadCart() {
-      var cartItems = document.getElementById('cartItems');
-      var cartSummary = document.getElementById('cartSummary');
-      var cart = JSON.parse(sessionStorage.getItem('lolitaCart') || '[]');
-
-      if (cart.length === 0) {
-        cartItems.innerHTML = '<div class="empty-cart"><span>🛒</span>Your cart is empty<br><a href="collections.html" style="color: #6e4a3a; font-size: 1rem;">Start shopping →</a></div>';
-        cartSummary.style.display = 'none';
-        updateNavCounts();
-        return;
-      }
-
-      cartSummary.style.display = 'block';
-      var totalPrice = 0;
-
-      cartItems.innerHTML = cart.map(function(item, index) {
-        totalPrice += item.price;
-        var date = new Date(item.time).toLocaleDateString('en-US', {
-          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-        });
-        return '<div class="cart-item">' +
-          '<div class="item-info">' +
-          '<div class="item-name">' + item.name + '</div>' +
-          '<div class="item-date">Added: ' + date + '</div>' +
-          '</div>' +
-          '<div class="item-price">$' + item.price.toFixed(2) + '</div>' +
-          '<button class="remove-btn" onclick="removeFromCart(' + index + ')">✕ Remove</button>' +
-          '</div>';
-      }).join('');
-
-      document.getElementById('totalItems').textContent = cart.length;
-      document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
+    if (cart.length === 0) {
+      cartItems.innerHTML = '<div class="empty-cart"><span>🛒</span>Your cart is empty<br><a href="collections.html" style="color: #6e4a3a; font-size: 1rem;">Start shopping →</a></div>';
+      cartSummary.style.display = 'none';
       updateNavCounts();
+      return;
     }
 
-    // ---------- REMOVE ITEM ----------
-    window.removeFromCart = function(index) {
-      var cart = JSON.parse(sessionStorage.getItem('lolitaCart') || '[]');
-      var removedItem = cart[index];
-      cart.splice(index, 1);
-      sessionStorage.setItem('lolitaCart', JSON.stringify(cart));
-      showNotification('Removed "' + removedItem.name + '" from cart');
-      loadCart();
-    };
+    cartSummary.style.display = 'block';
+    var totalPrice = 0;
 
-    // ---------- CLEAR CART ----------
-    window.clearCart = function() {
-      if (confirm('Are you sure you want to clear your entire cart?')) {
-        sessionStorage.setItem('lolitaCart', '[]');
-        showNotification('Cart cleared');
-        loadCart();
-      }
-    };
+    cartItems.innerHTML = cart.map(function(item, index) {
+      totalPrice += item.price;
+      var date = new Date(item.time).toLocaleDateString('en-US', {
+        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+      return '<div class="cart-item">' +
+        '<div class="item-info">' +
+        '<div class="item-name">' + item.name + '</div>' +
+        '<div class="item-date">Added: ' + date + '</div>' +
+        '</div>' +
+        '<div class="item-price">$' + item.price.toFixed(2) + '</div>' +
+        '<button class="remove-btn" onclick="removeFromCart(' + index + ')">✕ Remove</button>' +
+        '</div>';
+    }).join('');
 
-    // ---------- CHECKOUT ----------
-    window.checkout = function() {
-      var cart = JSON.parse(sessionStorage.getItem('lolitaCart') || '[]');
-      if (cart.length === 0) return;
-      var total = cart.reduce(function(sum, item) { return sum + item.price; }, 0);
-      alert('✨ Thank you for your order!\n\nTotal: $' + total.toFixed(2) + '\n To confirm the order and specify the color please contact us:\n https://t.me/rebelliouslamb_brand');
-      sessionStorage.setItem('lolitaCart', '[]');
-      showNotification('Order placed! Thank you 🎀');
-      loadCart();
-    };
+    document.getElementById('totalItems').textContent = cart.length;
+    document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
+    updateNavCounts();
+  }
 
-    // ---------- NOTIFICATION ----------
-    function showNotification(message) {
-      var notification = document.createElement('div');
-      notification.className = 'notification';
-      notification.textContent = message;
-      document.body.appendChild(notification);
-      setTimeout(function() { notification.remove(); }, 2000);
-    }
-
-    // ---------- INITIALIZE ----------
+  window.removeFromCart = function(index) {
+    var cart = JSON.parse(sessionStorage.getItem('lolitaCart') || '[]');
+    var removedItem = cart[index];
+    cart.splice(index, 1);
+    sessionStorage.setItem('lolitaCart', JSON.stringify(cart));
+    showNotification('Removed "' + removedItem.name + '" from cart');
     loadCart();
+  };
 
-  })();
+  window.clearCart = function() {
+    if (confirm('Are you sure you want to clear your entire cart?')) {
+      sessionStorage.setItem('lolitaCart', '[]');
+      showNotification('Cart cleared');
+      loadCart();
+    }
+  };
+
+  window.checkout = function() {
+    var cart = JSON.parse(sessionStorage.getItem('lolitaCart') || '[]');
+    if (cart.length === 0) return;
+    var total = cart.reduce(function(sum, item) { return sum + item.price; }, 0);
+    alert('✨ Thank you for your order!\n\nTotal: $' + total.toFixed(2) + '\n\nTo confirm the order and specify the color please contact us:\nhttps://t.me/rebelliouslamb_brand');
+    sessionStorage.setItem('lolitaCart', '[]');
+    showNotification('Order placed! Thank you 🎀');
+    loadCart();
+  };
+
+  loadCart();
+  updateNavCounts();
+})();
 </script>
 </body>
 </html>
